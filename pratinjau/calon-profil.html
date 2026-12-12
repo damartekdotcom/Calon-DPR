@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil | Dr. Rahmat Contoh, S.T.</title>
+<meta name="claude:search" content="Pratinjau aplikasi web untuk calon dan anggota DPR dengan data contoh fiktif. Berisi profil, visi misi, program, rekam jejak, laporan reses, dan formulir aspirasi warga dengan kode pantau, plus panel tim. Tampilan gaya aplikasi HP dengan menu bawah melayang.">
+<meta name="description" content="Kerja nyata untuk jalan desa, sekolah, dan petani.">
+<meta name="theme-color" content="#14406e">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>/* Gaya aplikasi HP: pita warna utama, kartu bulat, ikon besar, menu bawah melayang.
+   Warna utama diatur dari Admin > Pengaturan (tema.php menulis --utama). */
+:root{--utama:#14406e;--aksen:#f2b705;--latar:#f4f6f9;--kartu:#fff;--tinta:#16202b;--redup:#5b6776;--garis:#e2e7ee;--bulat:18px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--latar);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px;overflow-x:clip}
+body.admin{padding-bottom:24px}
+h1,h2,h3{font-weight:800;line-height:1.15}
+h2{font-size:1.25rem}
+a{color:var(--utama)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.isi{padding-top:16px}
+.kecil{font-size:.85rem;color:var(--redup)}
+.wajib{color:#c0392b}
+.atas{background:var(--utama);color:#fff;position:sticky;top:0;z-index:10}
+.atas-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.merek{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}
+.merek span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.merek .bi{font-size:1.4rem}
+.foto-kecil{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}
+.inisial{display:inline-grid;place-items:center;background:var(--aksen);color:#16202b;font-weight:800}
+.no-urut{background:var(--aksen);color:#16202b;font-weight:800;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.pita-tenang{background:#2b2f3a;color:#fff;padding:8px 0;font-size:.9rem}
+.hero{background:var(--utama);color:#fff;margin:-16px -16px 0;padding:24px 20px 56px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:center;border-radius:0 0 28px 28px}
+.hero h1{font-size:clamp(1.6rem,6vw,2.4rem);margin:2px 0 6px}
+.hero .foto{width:100%;aspect-ratio:4/5;border-radius:22px;object-fit:cover;border:4px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:3rem}
+.hero .slogan{opacity:.92;margin:8px 0 0}
+.hero .dapil,.hero .partai{margin:0;opacity:.92}
+.logo-partai{height:28px;width:auto;vertical-align:middle;background:#fff;border-radius:6px;padding:2px;margin-right:6px}
+.label-jabatan{text-transform:none;font-weight:700;color:var(--aksen);margin:0}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero .foto{max-width:170px;margin:0 auto}}
+.ajakan{display:flex;align-items:center;gap:14px;background:var(--kartu);border-radius:var(--bulat);padding:14px 16px;margin:-36px 8px 16px;position:relative;box-shadow:0 8px 24px rgba(20,30,50,.12)}
+.no-besar{font-size:2.6rem;font-weight:900;color:var(--utama);background:var(--aksen);border-radius:16px;min-width:64px;text-align:center;line-height:64px}
+.ajakan p{margin:0;font-weight:700}
+.angka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-36px 8px 18px;position:relative}
+.hero+.angka{margin-top:-36px}
+.ajakan+.angka,.judul-hal~.angka,.lead-kecil+.angka,.alert+.angka{margin-top:0}
+.angka>*{background:var(--kartu);border-radius:16px;padding:12px 8px;text-align:center;text-decoration:none;color:var(--tinta);box-shadow:0 6px 18px rgba(20,30,50,.08)}
+.angka b{display:block;font-size:1.7rem;color:var(--utama);line-height:1.1}
+.angka span{font-size:.78rem;color:var(--redup)}
+@media(max-width:420px){.angka{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ikon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin:22px 0}
+.hero+.ikon-grid{margin-top:22px}
+.ikon-grid a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--tinta);font-size:.8rem;text-align:center;font-weight:600}
+.ikon-grid i{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--kartu);color:var(--utama);font-size:1.6rem;box-shadow:0 4px 14px rgba(20,30,50,.08)}
+.ikon-grid a:hover i{background:var(--utama);color:#fff}
+.judul-bagian{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
+.judul-bagian h2,.judul-bagian h1{margin:0}
+.judul-hal{font-size:1.6rem;margin:4px 0 6px}
+.lead-kecil{color:var(--redup)}
+.panel{background:var(--kartu);border-radius:var(--bulat);padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(20,30,50,.06)}
+.panel .form-label{margin-top:12px;font-weight:600}
+.kartu-list{display:grid;gap:12px}
+.kartu-keg{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;background:var(--kartu);border-radius:var(--bulat);overflow:hidden;text-decoration:none;color:var(--tinta);box-shadow:0 4px 16px rgba(20,30,50,.06)}
+.kartu-keg img,.gambar-kosong{width:110px;height:100%;min-height:96px;object-fit:cover}
+.gambar-kosong{display:grid;place-items:center;background:color-mix(in srgb,var(--utama) 14%,#fff);color:var(--utama);font-size:2rem}
+.kk-teks{display:flex;flex-direction:column;justify-content:center;padding:10px 12px 10px 0;gap:2px}
+.kk-teks small{color:var(--redup)}
+.agenda{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.agenda li{display:flex;gap:12px;align-items:center;background:var(--kartu);border-radius:16px;padding:10px 12px}
+.agenda li>span:last-child{display:flex;flex-direction:column}
+.agenda small{color:var(--redup)}
+.tgl-kotak{flex:none;width:54px;text-align:center;background:color-mix(in srgb,var(--utama) 12%,#fff);color:var(--utama);border-radius:12px;padding:4px 0;font-size:.78rem;line-height:1.2}
+.tgl-kotak b{display:block;font-size:1.4rem}
+.cta-aspirasi{background:var(--utama);color:#fff;border-radius:var(--bulat);padding:20px;margin:24px 0}
+.cta-aspirasi h2{margin-top:0}
+.btn-utama{background:var(--aksen);color:#16202b;font-weight:800;border:0;border-radius:12px;min-height:46px;padding:10px 18px}
+.btn-utama:hover,.btn-utama:focus-visible{background:#ffd34d;color:#16202b}
+.admin .btn-utama,.panel .btn-utama,.cek-form .btn-utama,.saring .btn-utama{background:var(--utama);color:#fff}
+.admin .btn-utama:hover,.panel .btn-utama:hover{filter:brightness(1.15);color:#fff}
+.btn-lembut{background:color-mix(in srgb,var(--utama) 10%,#fff);color:var(--utama);font-weight:700;border:0;border-radius:12px}
+:focus-visible{outline:3px solid var(--aksen)!important;outline-offset:2px}
+.form-control,.form-select{min-height:46px;font-size:16px;border-radius:12px}
+.menu-bawah{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--kartu);border-radius:22px;box-shadow:0 10px 30px rgba(20,30,50,.22);padding:6px;z-index:20;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.menu-bawah a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--redup);font-size:.7rem;font-weight:700;padding:6px 2px;border-radius:16px;min-height:52px;justify-content:center}
+.menu-bawah i{font-size:1.3rem}
+.menu-bawah a.aktif{color:#fff;background:var(--utama)}
+.kaki{text-align:center;color:var(--redup);font-size:.85rem;padding:24px 16px}
+.kaki p{margin:2px 0}
+.kosong{text-align:center;color:var(--redup);padding:24px;background:var(--kartu);border-radius:var(--bulat)}
+.kosong i{font-size:2rem}
+.profil-atas{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.profil-atas .foto{width:120px;height:150px;border-radius:20px;object-fit:cover;font-size:2.4rem}
+.profil-atas h1{font-size:1.5rem;margin:0}
+.profil-atas p{margin:2px 0}
+.visi{font-size:1.15rem;font-weight:700;color:var(--utama)}
+.misi li{margin-bottom:6px}
+.kontak{list-style:none;padding:0}
+.kontak li{padding:6px 0;border-bottom:1px solid var(--garis)}
+.program-list{display:grid;gap:10px}
+.program{background:var(--kartu);border-radius:var(--bulat);box-shadow:0 4px 16px rgba(20,30,50,.06)}
+.program summary{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.program summary::-webkit-details-marker{display:none}
+.program summary>i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--utama) 12%,#fff);color:var(--utama);font-size:1.4rem}
+.program summary span{display:flex;flex-direction:column}
+.program summary small{color:var(--redup)}
+.program-isi{padding:0 16px 16px 78px}
+@media(max-width:420px){.program-isi{padding-left:16px}}
+.tab-pil{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.tab-pil a{flex:none;padding:8px 14px;border-radius:99px;background:var(--kartu);text-decoration:none;color:var(--tinta);font-weight:700;font-size:.9rem}
+.tab-pil a.aktif{background:var(--utama);color:#fff}
+.halaman{display:flex;justify-content:space-between;margin:14px 0}
+.gambar-detail{width:100%;border-radius:var(--bulat);margin:10px 0}
+.baris-bar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+progress{width:100%;height:12px;border-radius:99px;overflow:hidden;appearance:none;border:0;background:var(--garis)}
+progress::-webkit-progress-bar{background:var(--garis)}
+progress::-webkit-progress-value{background:var(--utama)}
+progress::-moz-progress-bar{background:var(--utama)}
+@media(max-width:480px){.baris-bar{grid-template-columns:minmax(0,1fr) auto}.baris-bar progress{grid-column:1/-1;grid-row:2}}
+.capaian{list-style:none;padding:0;margin:0}
+.capaian li{padding:12px 0;border-bottom:1px solid var(--garis)}
+.capaian li:last-child{border:0}
+.capaian b{display:block;margin-top:4px}
+.capaian p{margin:4px 0}
+.status-tercapai{background:#1f8b4c}.status-berjalan{background:#2d6cdf}.status-diperjuangkan{background:#9a6b00}
+.jebakan{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.setuju{margin:16px 0;background:color-mix(in srgb,var(--utama) 6%,#fff);border-radius:12px;padding:12px 12px 12px 36px}
+.setuju label{font-size:.9rem}
+.kode-box .kode{font-size:1.8rem;font-weight:900;letter-spacing:.12em;margin:4px 0}
+.cek-form{display:flex;gap:8px}
+.hasil-cek{margin-top:14px;padding-top:12px;border-top:1px solid var(--garis)}
+.tanggapan{background:color-mix(in srgb,var(--utama) 6%,#fff);border-radius:12px;padding:12px}
+.teks-panjang h2{font-size:1.1rem;margin-top:18px}
+.admin-menu{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+.admin-menu a{flex:none;padding:8px 12px;border-radius:12px;background:var(--kartu);text-decoration:none;color:var(--tinta);font-weight:600;font-size:.9rem}
+.admin-menu a.aktif{background:var(--utama);color:#fff}
+.login-box{max-width:420px;margin:24px auto}
+.saring{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-bottom:12px}
+.daftar-aspirasi{list-style:none;padding:0;display:grid;gap:10px}
+.daftar-aspirasi li{background:var(--kartu);border-radius:16px;box-shadow:0 3px 12px rgba(20,30,50,.05)}
+.daftar-aspirasi a{display:flex;flex-direction:column;gap:4px;padding:12px 14px;color:var(--tinta);text-decoration:none}
+.daftar-aspirasi a .badge{align-self:flex-start}
+.daftar-aspirasi small{color:var(--redup)}
+.aturan li{margin-bottom:6px}
+.log{list-style:none;padding:0;font-size:.9rem}
+.pratinjau-kecil{width:90px;height:90px;object-fit:cover;border-radius:12px}
+.table td,.table th{font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.pv-bar{background:#0d1117;color:#fff;font:13px/1.4 system-ui,sans-serif;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center}
+.pv-bar nav{display:flex;flex-wrap:wrap;gap:6px}.pv-bar a{color:#fff;background:#2b3340;border-radius:99px;padding:6px 10px;text-decoration:none}.pv-bar a.on{background:#f2b705;color:#111}
+.pv-msg{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:12px;z-index:99;font:14px system-ui;display:none}</style>
+<style>:root{--utama:#14406e}</style>
+
+</head>
+<body><div class="pv-bar"><b>Pratinjau, data contoh fiktif</b><nav><a href="index.html">Mode anggota (petahana)</a><a href="calon-index.html" class="on">Mode calon, masa kampanye</a><a href="admin-index.html">Panel tim</a></nav></div>
+<header class="atas">
+  <div class="wrap atas-in">
+    <a class="merek" href="calon-index.html"><span class="foto-kecil inisial" aria-hidden="true">DR</span><span>Dr. Rahmat Contoh, S.T.</span></a>
+          <span class="no-urut" title="Nomor urut">No. 3</span>
+      </div>
+</header>
+<main class="wrap isi">
+<section class="profil-atas">
+  <span class="foto inisial" aria-hidden="true">DR</span>  <div>
+    <h1>Dr. Rahmat Contoh, S.T.</h1>
+    <p class="label-jabatan">Calon Anggota DPR RI</p>
+    <p><i class="bi bi-geo-alt-fill"></i> Dapil Contoh I</p>
+    <p><i class="bi bi-flag-fill"></i> Partai Contoh</p>  </div>
+</section>
+
+<section class="panel">
+  <h2>Tentang saya</h2>
+  <p>Lahir dan besar di kabupaten di dapil ini. Insinyur sipil, 15 tahun membangun jalan dan irigasi desa.<br />
+Aktif di organisasi petani dan koperasi.</p>
+</section>
+
+<section class="panel" id="visi">
+  <h2>Visi</h2>
+  <p class="visi">Dapil yang terhubung, petani yang berdaya, dan sekolah yang layak di setiap desa.</p>
+    <h3>Misi</h3>
+  <ol class="misi"><li>Memperjuangkan anggaran jalan dan jembatan desa yang rusak.</li><li>Mendorong bantuan alat dan pupuk tepat sasaran bagi petani.</li><li>Mengawal perbaikan ruang kelas dan beasiswa pendidikan.</li><li>Membuka layanan aspirasi yang bisa dipantau warga.</li></ol>
+  </section>
+
+<section class="panel">
+  <h2>Kontak resmi</h2>
+  <ul class="kontak">
+    <li><i class="bi bi-building"></i> Rumah Aspirasi, Jl. Contoh No. 1</li>    <li><i class="bi bi-envelope"></i> aspirasi@contoh.id</li>          <li><i class="bi bi-link-45deg"></i> <a href="https://instagram.com/contoh" rel="noopener nofollow" target="_blank">Instagram @rahmatcontoh</a></li>
+          <li><i class="bi bi-link-45deg"></i> <a href="https://youtube.com/@contoh" rel="noopener nofollow" target="_blank">YouTube Rahmat Contoh</a></li>
+      </ul>
+  <p class="kecil">Hanya akun di atas yang resmi. Waspadai akun palsu yang meminta uang atas nama kami.</p>
+</section>
+</main>
+<footer class="kaki wrap">
+  <p>Dr. Rahmat Contoh, S.T. &middot; Calon Anggota DPR RI</p>
+  <p><a href="privasi.html">Kebijakan privasi</a> &middot; <a href="admin-index.html">Masuk tim</a></p>
+  <p class="kecil">Materi kampanye. Disampaikan pada masa kampanye resmi sesuai jadwal KPU.</p></footer>
+<nav class="menu-bawah" aria-label="Menu utama">
+  <a href="calon-index.html"><i class="bi bi-house-door-fill"></i><span>Beranda</span></a>
+  <a href="calon-profil.html" class="aktif" aria-current="page"><i class="bi bi-person-badge-fill"></i><span>Profil</span></a>
+  <a href="calon-program.html"><i class="bi bi-lightbulb-fill"></i><span>Program</span></a>
+  <a href="calon-kegiatan.html"><i class="bi bi-calendar2-week-fill"></i><span>Kegiatan</span></a>
+  <a href="calon-aspirasi.html"><i class="bi bi-chat-heart-fill"></i><span>Aspirasi</span></a>
+</nav>
+
+<script>{const m=document.createElement('div');m.className='pv-msg';m.textContent='Ini pratinjau: formulir tidak dikirim. Di server asli data tersimpan.';document.body.append(m);
+document.addEventListener('submit',e=>{e.preventDefault();m.style.display='block';setTimeout(()=>m.style.display='none',2600)},true);
+document.querySelectorAll('a[href="#pv"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();m.textContent='Halaman ini ada di aplikasi, tidak disertakan di pratinjau.';m.style.display='block';setTimeout(()=>m.style.display='none',2600)}))}</script></body>
+</html>

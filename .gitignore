@@ -1,0 +1,9 @@
+# Rahasia dan data: jangan pernah masuk repository
+inc/config.php
+.env
+*.sqlite
+*.db
+*.zip
+*.log
+uploads/*
+!uploads/.htaccess
